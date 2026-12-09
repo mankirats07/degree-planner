@@ -1,0 +1,283 @@
+{
+  "name": "B.Sc. Mechanical Engineering, Mechatronics stream (University of Manitoba)",
+  "catalogYear": "2026-27",
+  "totalCH": 163,
+  "required": [
+    "CHEM 1100",
+    "CHEM 1122",
+    "COMP 1012",
+    "PHYS 1050",
+    "ENG 1440",
+    "MATH 1510",
+    "ENG 1430",
+    "ENG 1450",
+    "ENG 1460",
+    "MATH 1210",
+    "MATH 1710",
+    "MATH 2130",
+    "MATH 2132",
+    "MATH 3132",
+    "CHEM 1110",
+    "CHEM 1126",
+    "PHYS 1070",
+    "STAT 2220",
+    "WRITTEN",
+    "COMP ELECTIVE",
+    "INDG 1220",
+    "ENG 2040",
+    "ENG 3000",
+    "ENG 3020",
+    "MECH 2112",
+    "MECH 2150",
+    "MECH 2202",
+    "MECH 2222",
+    "MECH 2262",
+    "MECH 2272",
+    "MECH 3170",
+    "MECH 3212",
+    "MECH 3420",
+    "MECH 3430",
+    "MECH 3460",
+    "MECH 3482",
+    "MECH 3492",
+    "MECH 3502",
+    "MECH 3542",
+    "MECH 3652",
+    "MECH 3982",
+    "MECH 3992",
+    "MECH 4860"
+  ],
+  "technicalElectives": {
+    "count": 5,
+    "pool": [
+      "MECH 4900",
+      "MECH 4238",
+      "MECH 4234",
+      "MECH 4236",
+      "MECH 4332",
+      "MECH 4232",
+      "MECH 4134",
+      "MECH 4482",
+      "MECH 4534",
+      "MECH 4242",
+      "MECH 4510",
+      "MECH 4636"
+    ],
+    "streams": {
+      "Mechatronics": {
+        "min": 3,
+        "courses": [
+          "MECH 4134",
+          "MECH 4232",
+          "MECH 4234",
+          "MECH 4236",
+          "MECH 4238",
+          "MECH 4332",
+          "MECH 4900"
+        ]
+      }
+    },
+    "defaultPicks": [
+      "MECH 4900",
+      "MECH 4238",
+      "MECH 4234",
+      "MECH 4236",
+      "MECH 4636"
+    ]
+  },
+  "complementary": {
+    "notes": "Complementary studies: one Written English course, one Indigenous knowledge course, one complementary elective, plus ENG 3020.",
+    "slots": [
+      "WRITTEN",
+      "INDG 1220",
+      "COMP ELECTIVE",
+      "ENG 3020"
+    ]
+  },
+  "coop": {
+    "workTerms": [
+      "ENG 4800",
+      "ENG 4810",
+      "ENG 4820",
+      "ENG 4830",
+      "ENG 4840"
+    ],
+    "notes": "Optional. Each work term blocks a whole term."
+  },
+  "capstone": {
+    "course": "MECH 4860",
+    "finalYear": true
+  },
+  "models": {
+    "startsAt": "202690",
+    "note": "Laid over the regular terms from Fall 2026, as if first year were finished. \"TE\" = any technical elective.",
+    "A": {
+      "label": "5-year Model A",
+      "terms": [
+        [
+          "CHEM 1110",
+          "CHEM 1126",
+          "MATH 2130",
+          "MECH 2202",
+          "MECH 2222",
+          "WRITTEN"
+        ],
+        [
+          "MATH 2132",
+          "MECH 2150",
+          "MECH 2112",
+          "MECH 2262",
+          "MECH 2272"
+        ],
+        [
+          "MATH 3132",
+          "MECH 3482",
+          "MECH 3492",
+          "MECH 3502"
+        ],
+        [
+          "MECH 3430",
+          "MECH 3420",
+          "ENG 2040",
+          "TE"
+        ],
+        [
+          "MECH 3212",
+          "MECH 3542",
+          "MECH 3170",
+          "COMP ELECTIVE",
+          "TE"
+        ],
+        [
+          "ENG 3000",
+          "MECH 3460",
+          "MECH 3652",
+          "MECH 3992",
+          "TE"
+        ],
+        [
+          "MECH 3982",
+          "STAT 2220",
+          "MECH 4860",
+          "TE"
+        ],
+        [
+          "ENG 3020",
+          "PHYS 1070",
+          "INDG 1220",
+          "TE"
+        ]
+      ]
+    },
+    "B": {
+      "label": "5-year Model B",
+      "terms": [
+        [
+          "CHEM 1110",
+          "CHEM 1126",
+          "MATH 2130",
+          "MECH 2112",
+          "WRITTEN"
+        ],
+        [
+          "MATH 2132",
+          "MECH 2202",
+          "MECH 2222",
+          "COMP ELECTIVE",
+          "INDG 1220"
+        ],
+        [
+          "MATH 3132",
+          "MECH 2150",
+          "MECH 2262",
+          "MECH 2272",
+          "ENG 2040"
+        ],
+        [
+          "MECH 3482",
+          "MECH 3492",
+          "MECH 3502",
+          "MECH 3542"
+        ],
+        [
+          "MECH 3420",
+          "MECH 3460",
+          "MECH 3652",
+          "MECH 3982",
+          "TE"
+        ],
+        [
+          "ENG 3000",
+          "MECH 3170",
+          "MECH 3212",
+          "MECH 3992",
+          "TE"
+        ],
+        [
+          "MECH 3430",
+          "MECH 4860",
+          "TE",
+          "TE"
+        ],
+        [
+          "STAT 2220",
+          "ENG 3020",
+          "PHYS 1070",
+          "TE"
+        ]
+      ]
+    },
+    "Y4": {
+      "label": "4-year model",
+      "terms": [
+        [
+          "CHEM 1110",
+          "CHEM 1126",
+          "MATH 2130",
+          "STAT 2220",
+          "MECH 2202",
+          "MECH 2222",
+          "INDG 1220"
+        ],
+        [
+          "MATH 2132",
+          "MECH 2112",
+          "MECH 2150",
+          "MECH 2262",
+          "MECH 2272",
+          "ENG 2040"
+        ],
+        [
+          "MATH 3132",
+          "MECH 3170",
+          "MECH 3212",
+          "MECH 3482",
+          "MECH 3492",
+          "MECH 3502"
+        ],
+        [
+          "MECH 3420",
+          "MECH 3430",
+          "MECH 3460",
+          "MECH 3652",
+          "MECH 3992",
+          "TE"
+        ],
+        [
+          "MECH 3542",
+          "MECH 3982",
+          "MECH 4860",
+          "TE",
+          "TE"
+        ],
+        [
+          "ENG 3000",
+          "ENG 3020",
+          "PHYS 1070",
+          "TE",
+          "TE"
+        ]
+      ]
+    }
+  }
+}

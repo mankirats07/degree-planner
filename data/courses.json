@@ -1,0 +1,634 @@
+{
+  "courses": {
+    "CHEM 1100": {
+      "title": "Introductory Chemistry 1",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 2,
+      "firstYear": true
+    },
+    "CHEM 1122": {
+      "title": "Chemistry Techniques for Engineering 1",
+      "ch": 1.5,
+      "kind": "math-sci",
+      "weight": 1,
+      "firstYear": true
+    },
+    "COMP 1012": {
+      "title": "Computer Programming for Scientists and Engineers",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 2,
+      "firstYear": true
+    },
+    "PHYS 1050": {
+      "title": "Physics 1: Mechanics",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 2,
+      "firstYear": true
+    },
+    "ENG 1440": {
+      "title": "Introduction to Statics",
+      "ch": 3,
+      "kind": "core",
+      "weight": 2,
+      "firstYear": true
+    },
+    "MATH 1510": {
+      "title": "Applied Calculus 1",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 2,
+      "firstYear": true,
+      "equivalents": [
+        "MATH 1500"
+      ]
+    },
+    "ENG 1430": {
+      "title": "Design in Engineering",
+      "ch": 3,
+      "kind": "core",
+      "weight": 2,
+      "firstYear": true
+    },
+    "ENG 1450": {
+      "title": "Intro to Electrical and Computer Engineering",
+      "ch": 3,
+      "kind": "core",
+      "weight": 2,
+      "firstYear": true
+    },
+    "ENG 1460": {
+      "title": "Introduction to Thermal Sciences",
+      "ch": 3,
+      "kind": "core",
+      "weight": 2,
+      "firstYear": true
+    },
+    "MATH 1210": {
+      "title": "Techniques of Classical and Linear Algebra",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 2,
+      "firstYear": true
+    },
+    "MATH 1710": {
+      "title": "Applied Calculus 2",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 2,
+      "firstYear": true,
+      "equivalents": [
+        "MATH 1700"
+      ]
+    },
+    "MATH 2130": {
+      "title": "Engineering Mathematical Analysis 1",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 3,
+      "pre": [
+        "MATH 1710",
+        "MATH 1210"
+      ]
+    },
+    "MATH 2132": {
+      "title": "Engineering Mathematical Analysis 2",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 3,
+      "pre": [
+        "MATH 1710",
+        "MATH 1210"
+      ],
+      "summer": true
+    },
+    "MATH 3132": {
+      "title": "Engineering Mathematical Analysis 3",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 3,
+      "pre": [
+        "MATH 2130",
+        "MATH 2132"
+      ]
+    },
+    "CHEM 1110": {
+      "title": "Introductory Chemistry 2",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 2,
+      "pre": [
+        "CHEM 1100"
+      ]
+    },
+    "CHEM 1126": {
+      "title": "Chemistry Techniques for Engineering 2 (lab)",
+      "ch": 1.5,
+      "kind": "math-sci",
+      "weight": 2,
+      "pre": [
+        "CHEM 1122"
+      ],
+      "co": [
+        "CHEM 1110"
+      ]
+    },
+    "PHYS 1070": {
+      "title": "Physics 2: Waves and Modern Physics",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 3,
+      "pre": [
+        "PHYS 1050",
+        "MATH 1510"
+      ]
+    },
+    "STAT 2220": {
+      "title": "Contemporary Statistics for Engineers",
+      "ch": 3,
+      "kind": "math-sci",
+      "weight": 3,
+      "pre": [
+        "MATH 1710"
+      ]
+    },
+    "WRITTEN": {
+      "title": "Written English requirement (approved list)",
+      "ch": 3,
+      "kind": "comp",
+      "weight": 2,
+      "noTimetable": true,
+      "notes": "You pick the course and section; many are online.",
+      "equivalents": [
+        "WOMN 1600"
+      ],
+      "slot": true
+    },
+    "COMP ELECTIVE": {
+      "title": "Complementary elective (PHIL 1290 or Arts/Management choice)",
+      "ch": 3,
+      "kind": "comp",
+      "weight": 2,
+      "noTimetable": true,
+      "notes": "You pick the course and section.",
+      "slot": true,
+      "equivalents": [
+        "PHIL 1290"
+      ]
+    },
+    "INDG 1220": {
+      "title": "Indigenous knowledge course (INDG 1220 or approved alternative)",
+      "ch": 3,
+      "kind": "comp",
+      "weight": 2,
+      "notes": "Any course on the approved list works: INDG 1220, INDG 1240, INDG 2020, POLS 2802, ENG 2400. Sections shown are INDG 1220.",
+      "equivalents": [
+        "INDG 1240",
+        "INDG 2020",
+        "POLS 2802",
+        "ENG 2400"
+      ]
+    },
+    "ENG 2040": {
+      "title": "Engineering Communication",
+      "ch": 3,
+      "kind": "core",
+      "weight": 2,
+      "pre": [
+        "WRITTEN"
+      ],
+      "notes": "Written English prerequisite taken from the model program; confirm in Aurora."
+    },
+    "ENG 3000": {
+      "title": "Engineering Economics",
+      "ch": 3,
+      "kind": "core",
+      "weight": 2,
+      "pre": [
+        "MATH 1510"
+      ]
+    },
+    "ENG 3020": {
+      "title": "Technology, Society and the Future",
+      "ch": 3,
+      "kind": "comp",
+      "weight": 2,
+      "pre": [
+        "ENG 2040"
+      ],
+      "minCH": 72
+    },
+    "MECH 2112": {
+      "title": "Fundamentals of Mechanical and Computer Aided Design",
+      "ch": 5,
+      "kind": "core",
+      "weight": 5,
+      "pre": [
+        "ENG 1430"
+      ]
+    },
+    "MECH 2150": {
+      "title": "Modelling and Numerical Methods",
+      "ch": 4,
+      "kind": "core",
+      "weight": 3,
+      "pre": [
+        "COMP 1012"
+      ],
+      "co": [
+        "MATH 2132"
+      ]
+    },
+    "MECH 2202": {
+      "title": "Thermodynamics",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "ENG 1460",
+        "MATH 1510",
+        "MATH 1710"
+      ]
+    },
+    "MECH 2222": {
+      "title": "Mechanics of Materials",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "PHYS 1050",
+        "ENG 1440",
+        "COMP 1012",
+        "MATH 1710"
+      ]
+    },
+    "MECH 2262": {
+      "title": "Fundamentals of Fluid Mechanics",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "PHYS 1050",
+        "ENG 1440",
+        "ENG 1460",
+        "MATH 2130"
+      ],
+      "co": [
+        "MATH 2132"
+      ]
+    },
+    "MECH 2272": {
+      "title": "Engineering Materials 1",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "CHEM 1110",
+        "CHEM 1126",
+        "MECH 2222"
+      ]
+    },
+    "MECH 3170": {
+      "title": "Project Management",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "MECH 2112"
+      ]
+    },
+    "MECH 3212": {
+      "title": "Electromechanical System Design",
+      "ch": 4,
+      "kind": "core",
+      "weight": 5,
+      "pre": [
+        "ENG 1450",
+        "MECH 2112"
+      ]
+    },
+    "MECH 3420": {
+      "title": "Vibrations and Acoustics",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "MECH 3482",
+        "MATH 3132"
+      ]
+    },
+    "MECH 3430": {
+      "title": "Measurements and Control",
+      "ch": 4,
+      "kind": "core",
+      "weight": 5,
+      "pre": [
+        "MATH 3132",
+        "ENG 1450"
+      ],
+      "notes": "Gateway to the mechatronics electives."
+    },
+    "MECH 3460": {
+      "title": "Heat Transfer",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "MECH 2150",
+        "MATH 3132",
+        "ENG 1460"
+      ],
+      "co": [
+        "MECH 3492"
+      ]
+    },
+    "MECH 3482": {
+      "title": "Kinematics and Dynamics",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "PHYS 1050",
+        "ENG 1440",
+        "COMP 1012",
+        "MATH 1710"
+      ],
+      "notes": "Model program also lists year class 3; the calendar entry does not."
+    },
+    "MECH 3492": {
+      "title": "Fluid Mechanics and Applications",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "MECH 2112",
+        "MECH 2262"
+      ],
+      "co": [
+        "MECH 2150"
+      ]
+    },
+    "MECH 3502": {
+      "title": "Stress Analysis and Design",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "MECH 2222",
+        "MATH 2130",
+        "MECH 2112"
+      ]
+    },
+    "MECH 3542": {
+      "title": "Engineering Materials 2",
+      "ch": 4,
+      "kind": "core",
+      "weight": 5,
+      "pre": [
+        "MECH 2272"
+      ]
+    },
+    "MECH 3652": {
+      "title": "Machine Design",
+      "ch": 4,
+      "kind": "core",
+      "weight": 4,
+      "pre": [
+        "MECH 3482",
+        "MECH 3502"
+      ]
+    },
+    "MECH 3982": {
+      "title": "Mechanical Laboratories in Solid Mechanics",
+      "ch": 2,
+      "kind": "core",
+      "weight": 2,
+      "pre": [
+        "ENG 2040",
+        "MECH 2222"
+      ],
+      "co": [
+        "MECH 3420",
+        "MECH 3502"
+      ]
+    },
+    "MECH 3992": {
+      "title": "Mechanical Laboratories in Thermofluids",
+      "ch": 2,
+      "kind": "core",
+      "weight": 2,
+      "pre": [
+        "ENG 2040",
+        "MECH 2202",
+        "MECH 2262"
+      ],
+      "co": [
+        "MECH 3460"
+      ]
+    },
+    "MECH 4860": {
+      "title": "Engineering Design (capstone)",
+      "ch": 5,
+      "kind": "core",
+      "weight": 5,
+      "pre": [
+        "ENG 2040",
+        "MECH 3170",
+        "MECH 3652"
+      ],
+      "minCH": 118,
+      "notes": "Graduating year only, needs department permission."
+    },
+    "MECH 4900": {
+      "title": "Mechatronics System Design",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 3430"
+      ],
+      "stream": "Mechatronics"
+    },
+    "MECH 4238": {
+      "title": "Mechatronics in AI-Driven Robotics",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 3430"
+      ],
+      "stream": "Mechatronics",
+      "waiver": "MECH 3550 is listed as a prerequisite but the course is cancelled. You need a department waiver."
+    },
+    "MECH 4234": {
+      "title": "Integrated Manufacturing and Design",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 2112"
+      ],
+      "stream": "Mechatronics",
+      "waiver": "MECH 3550 is listed as a prerequisite but the course is cancelled. You need a department waiver."
+    },
+    "MECH 4236": {
+      "title": "Applied Robotic Manufacturing Design",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 2112"
+      ],
+      "stream": "Mechatronics",
+      "waiver": "MECH 3550 is listed as a prerequisite but the course is cancelled. You need a department waiver."
+    },
+    "MECH 4332": {
+      "title": "Fluid Power Systems",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 2112",
+        "MECH 2262",
+        "MECH 3430"
+      ],
+      "noTimetable": true,
+      "stream": "Mechatronics",
+      "notes": "Not offered in 2026-27, so there are no times yet."
+    },
+    "MECH 4232": {
+      "title": "Computer Integrated Manufacturing and Automation",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 2112",
+        "MECH 3212"
+      ],
+      "noTimetable": true,
+      "stream": "Mechatronics",
+      "notes": "Not offered in 2026-27, so there are no times yet."
+    },
+    "MECH 4134": {
+      "title": "Spacecraft Dynamics and Control",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 2150",
+        "MECH 3482"
+      ],
+      "noTimetable": true,
+      "stream": "Mechatronics",
+      "notes": "Not offered in 2026-27, so there are no times yet."
+    },
+    "MECH 4482": {
+      "title": "Applied Aerospace Instrumentation",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 3430",
+        "MECH 3982",
+        "MECH 3992"
+      ]
+    },
+    "MECH 4534": {
+      "title": "Vibration Based Condition Monitoring",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 3420"
+      ]
+    },
+    "MECH 4242": {
+      "title": "Applied Reliability Engineering",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "STAT 2220"
+      ]
+    },
+    "MECH 4510": {
+      "title": "Fundamentals of Finite Element Analysis",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 2150",
+        "MATH 3132",
+        "MECH 2222"
+      ]
+    },
+    "MECH 4636": {
+      "title": "Design of Biomechanical Devices",
+      "ch": 4,
+      "kind": "te",
+      "weight": 4,
+      "pre": [
+        "MECH 2112"
+      ]
+    },
+    "ENG 4800": {
+      "title": "Co-op Work Term 1",
+      "ch": 0,
+      "kind": "coop",
+      "weight": 1,
+      "noTimetable": true,
+      "coop": true,
+      "notes": "Work term: blocks the whole term. Title and rules not checked against the calendar."
+    },
+    "ENG 4810": {
+      "title": "Co-op Work Term 2",
+      "ch": 0,
+      "kind": "coop",
+      "weight": 1,
+      "noTimetable": true,
+      "coop": true,
+      "pre": [
+        "ENG 4800"
+      ],
+      "notes": "Work term: blocks the whole term. Title and rules not checked against the calendar."
+    },
+    "ENG 4820": {
+      "title": "Co-op Work Term 3",
+      "ch": 0,
+      "kind": "coop",
+      "weight": 1,
+      "noTimetable": true,
+      "coop": true,
+      "pre": [
+        "ENG 4810"
+      ],
+      "notes": "Work term: blocks the whole term. Title and rules not checked against the calendar."
+    },
+    "ENG 4830": {
+      "title": "Co-op Work Term 4",
+      "ch": 0,
+      "kind": "coop",
+      "weight": 1,
+      "noTimetable": true,
+      "coop": true,
+      "pre": [
+        "ENG 4820"
+      ],
+      "notes": "Work term: blocks the whole term. Title and rules not checked against the calendar."
+    },
+    "ENG 4840": {
+      "title": "Co-op Work Term 5",
+      "ch": 0,
+      "kind": "coop",
+      "weight": 1,
+      "noTimetable": true,
+      "coop": true,
+      "pre": [
+        "ENG 4830"
+      ],
+      "notes": "Work term: blocks the whole term. Title and rules not checked against the calendar."
+    }
+  }
+}

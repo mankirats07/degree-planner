@@ -1,0 +1,40 @@
+{
+  "asOf": "2026-12-08",
+  "notes": "Starting record. 'done' may use equivalent codes (MATH 1500 counts for MATH 1510, WOMN 1600 fills Written English). Sections listed under a term are pinned.",
+  "done": [
+    "COMP 1012",
+    "PHYS 1050",
+    "MATH 1500",
+    "ENG 1430",
+    "MATH 1210",
+    "CHEM 1100",
+    "CHEM 1122",
+    "ENG 1450",
+    "MATH 1700",
+    "ENG 1460",
+    "WOMN 1600"
+  ],
+  "terms": {
+    "202690": {
+      "status": "in-progress",
+      "courses": [
+        { "course": "ENG 1440" },
+        { "course": "MECH 2202", "sections": ["A01", "B03"] },
+        { "course": "MECH 2112", "sections": ["A01", "B01"] },
+        { "course": "CHEM 1110", "sections": ["A01"] }
+      ]
+    },
+    "202710": {
+      "status": "registered",
+      "courses": [
+        { "course": "MATH 2130", "sections": ["A01", "B01"], "crn": "51071" },
+        { "course": "PHYS 1070", "sections": ["A01", "B06"], "crn": "50336" },
+        { "course": "STAT 2220", "sections": ["A01", "B01"], "crn": "50089" },
+        { "course": "ENG 2040", "sections": ["A02"], "crn": "60622" }
+      ]
+    }
+  },
+  "maybe": [
+    { "course": "ENG 3000", "term": "202710", "sections": ["A02"], "notes": "May add: Tue/Thu 10:00." }
+  ]
+}

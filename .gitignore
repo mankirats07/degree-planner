@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vite/
+*.local
+.env
+.env.*
+!.env.example
+*.xlsx
+coverage/
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Personal brief (contains my name); kept off the public repo
+PROMPT.md

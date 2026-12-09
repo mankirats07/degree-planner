@@ -1,0 +1,1267 @@
+{
+  "term": "202690",
+  "label": "Fall 2026",
+  "source": "Ported from the checked 2026-27 data (legacy/data.js). Lab instructors and date ranges were not recorded; \"alternating\" marks alternating-week labs.",
+  "sections": [
+    {
+      "course": "MECH 2112",
+      "section": "A01",
+      "crn": "17655",
+      "type": "lecture",
+      "instructor": "Nishant Balakrishnan",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "10:00",
+          "end": "11:15"
+        },
+        {
+          "days": "R",
+          "start": "17:30",
+          "end": "19:30"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2112",
+      "section": "B01",
+      "crn": "17657",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "W",
+          "start": "14:30",
+          "end": "17:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2150",
+      "section": "A01",
+      "crn": "16226",
+      "type": "lecture",
+      "instructor": "Meghan Guyot",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "11:30",
+          "end": "12:20"
+        },
+        {
+          "days": "M",
+          "start": "12:30",
+          "end": "14:20"
+        },
+        {
+          "days": "R",
+          "start": "14:30",
+          "end": "16:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2202",
+      "section": "A01",
+      "crn": "11543",
+      "type": "lecture",
+      "instructor": "Madjid Birouk",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "10:30",
+          "end": "11:20"
+        },
+        {
+          "days": "W",
+          "start": "12:30",
+          "end": "14:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2202",
+      "section": "B01",
+      "crn": "11544",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "M",
+          "start": "14:30",
+          "end": "17:25"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2202",
+      "section": "B02",
+      "crn": "11545",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "W",
+          "start": "14:30",
+          "end": "17:25"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2202",
+      "section": "B03",
+      "crn": "11546",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "14:30",
+          "end": "17:25"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2222",
+      "section": "A01",
+      "crn": "11547",
+      "type": "lecture",
+      "instructor": "Yuejian Chen",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "10:00",
+          "end": "11:15"
+        },
+        {
+          "days": "M",
+          "start": "12:30",
+          "end": "14:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2222",
+      "section": "B01",
+      "crn": "11548",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "T",
+          "start": "14:30",
+          "end": "17:25"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2222",
+      "section": "B02",
+      "crn": "11549",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "F",
+          "start": "14:30",
+          "end": "17:25"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2262",
+      "section": "A01",
+      "crn": "11817",
+      "type": "lecture",
+      "instructor": "Mark Tachie",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "09:30",
+          "end": "10:20"
+        },
+        {
+          "days": "T",
+          "start": "11:30",
+          "end": "13:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2262",
+      "section": "B01",
+      "crn": "11862",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "M",
+          "start": "14:30",
+          "end": "17:25"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2262",
+      "section": "B02",
+      "crn": "11863",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "T",
+          "start": "14:30",
+          "end": "17:25"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2272",
+      "section": "A01",
+      "crn": "11818",
+      "type": "lecture",
+      "instructor": "Olanrewaju Ojo",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "10:30",
+          "end": "11:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2272",
+      "section": "B01",
+      "crn": "11820",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "W",
+          "start": "14:30",
+          "end": "17:25"
+        }
+      ]
+    },
+    {
+      "course": "MECH 2272",
+      "section": "B02",
+      "crn": "11821",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "F",
+          "start": "14:30",
+          "end": "17:25"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3170",
+      "section": "A01",
+      "crn": "16780",
+      "type": "lecture",
+      "instructor": "Kathryn Atamanchuk",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "08:30",
+          "end": "09:50"
+        },
+        {
+          "days": "F",
+          "start": "12:30",
+          "end": "14:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3212",
+      "section": "A01",
+      "crn": "26261",
+      "type": "lecture",
+      "instructor": "Nishant Balakrishnan",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "09:30",
+          "end": "10:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3212",
+      "section": "B01",
+      "crn": "26487",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "F",
+          "start": "14:30",
+          "end": "17:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3420",
+      "section": "A01",
+      "crn": "11641",
+      "type": "lecture",
+      "instructor": "Syed Zaidi",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "09:30",
+          "end": "10:20"
+        },
+        {
+          "days": "W",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3430",
+      "section": "A01",
+      "crn": "13249",
+      "type": "lecture",
+      "instructor": "Sean O'Brien",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "11:30",
+          "end": "12:20"
+        },
+        {
+          "days": "M",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3430",
+      "section": "B01",
+      "crn": "13250",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "W",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3430",
+      "section": "B02",
+      "crn": "13251",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "F",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3460",
+      "section": "A01",
+      "crn": "11642",
+      "type": "lecture",
+      "instructor": "Bingchen Wang",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "13:00",
+          "end": "14:15"
+        },
+        {
+          "days": "T",
+          "start": "14:30",
+          "end": "16:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3482",
+      "section": "A01",
+      "crn": "11643",
+      "type": "lecture",
+      "instructor": "Igor Telichev",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "10:00",
+          "end": "11:15"
+        },
+        {
+          "days": "F",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3492",
+      "section": "A01",
+      "crn": "12402",
+      "type": "lecture",
+      "instructor": "Bingchen Wang",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "10:30",
+          "end": "11:20"
+        },
+        {
+          "days": "W",
+          "start": "14:30",
+          "end": "16:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3502",
+      "section": "A01",
+      "crn": "11550",
+      "type": "lecture",
+      "instructor": "Paul Labossiere",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "11:30",
+          "end": "12:20"
+        },
+        {
+          "days": "M",
+          "start": "14:30",
+          "end": "16:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3542",
+      "section": "A01",
+      "crn": "11644",
+      "type": "lecture",
+      "instructor": "Raghavan Jayaraman",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "13:00",
+          "end": "14:15"
+        },
+        {
+          "days": "M",
+          "start": "12:30",
+          "end": "14:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3542",
+      "section": "B01",
+      "crn": "11645",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "T",
+          "start": "14:30",
+          "end": "17:15",
+          "alternating": true
+        }
+      ]
+    },
+    {
+      "course": "MECH 3542",
+      "section": "B02",
+      "crn": "11646",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "T",
+          "start": "14:30",
+          "end": "17:15",
+          "alternating": true
+        }
+      ]
+    },
+    {
+      "course": "MECH 3542",
+      "section": "B03",
+      "crn": "11650",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "14:30",
+          "end": "17:15",
+          "alternating": true
+        }
+      ]
+    },
+    {
+      "course": "MECH 3542",
+      "section": "B04",
+      "crn": "11665",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "14:30",
+          "end": "17:15",
+          "alternating": true
+        }
+      ]
+    },
+    {
+      "course": "MECH 3652",
+      "section": "A01",
+      "crn": "17659",
+      "type": "lecture",
+      "instructor": "Paul Labossiere",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "13:30",
+          "end": "14:20"
+        },
+        {
+          "days": "F",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "A01",
+      "crn": "17662",
+      "type": "lecture",
+      "instructor": "Sean O'Brien",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "11:30",
+          "end": "12:45"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "B01",
+      "crn": "17663",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "T",
+          "start": "08:30",
+          "end": "09:50"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "B02",
+      "crn": "17664",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "T",
+          "start": "14:30",
+          "end": "15:50"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "B03",
+      "crn": "17665",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "08:30",
+          "end": "09:50"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "B04",
+      "crn": "17666",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "14:30",
+          "end": "15:50"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "B05",
+      "crn": "17667",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "F",
+          "start": "14:30",
+          "end": "15:50"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "B06",
+      "crn": "24082",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "T",
+          "start": "10:00",
+          "end": "11:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "B07",
+      "crn": "24083",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "T",
+          "start": "16:00",
+          "end": "17:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "B08",
+      "crn": "24084",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "10:00",
+          "end": "11:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "B09",
+      "crn": "24085",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "16:00",
+          "end": "17:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 3982",
+      "section": "B10",
+      "crn": "24086",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "F",
+          "start": "16:00",
+          "end": "17:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 4860",
+      "section": "A01",
+      "crn": "10885",
+      "type": "lecture",
+      "instructor": "Paul Labossiere",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "10:30",
+          "end": "11:20"
+        },
+        {
+          "days": "TR",
+          "start": "10:00",
+          "end": "11:15"
+        }
+      ]
+    },
+    {
+      "course": "MECH 4900",
+      "section": "A01",
+      "crn": "27114",
+      "type": "lecture",
+      "instructor": "Nariman Sepehri",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "10:00",
+          "end": "11:20"
+        },
+        {
+          "days": "M",
+          "start": "14:30",
+          "end": "17:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 4238",
+      "section": "A01",
+      "crn": "27113",
+      "type": "lecture",
+      "instructor": "Jie Wang",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "11:30",
+          "end": "12:20"
+        },
+        {
+          "days": "F",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "MECH 4482",
+      "section": "A01",
+      "crn": "26257",
+      "type": "lecture",
+      "instructor": "Syed Zaidi",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "11:30",
+          "end": "12:20"
+        },
+        {
+          "days": "M",
+          "start": "14:30",
+          "end": "16:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 4534",
+      "section": "A01",
+      "crn": "27278",
+      "type": "lecture",
+      "instructor": "Nan Wu",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "12:30",
+          "end": "13:20"
+        },
+        {
+          "days": "T",
+          "start": "14:30",
+          "end": "16:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 4242",
+      "section": "A01",
+      "crn": "27476",
+      "type": "lecture",
+      "instructor": "Xihui Liang",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "08:30",
+          "end": "09:20"
+        },
+        {
+          "days": "R",
+          "start": "14:30",
+          "end": "16:20"
+        }
+      ]
+    },
+    {
+      "course": "MECH 4510",
+      "section": "A01",
+      "crn": "25134",
+      "type": "lecture",
+      "instructor": "Yunhua Luo",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "13:00",
+          "end": "14:15"
+        },
+        {
+          "days": "M",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "MATH 2130",
+      "section": "A01",
+      "crn": "11174",
+      "type": "lecture",
+      "instructor": "Michelle Davidson",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "08:30",
+          "end": "09:20"
+        }
+      ]
+    },
+    {
+      "course": "MATH 2130",
+      "section": "A02",
+      "crn": "11519",
+      "type": "lecture",
+      "instructor": "Donald Trim",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "08:30",
+          "end": "09:45"
+        }
+      ]
+    },
+    {
+      "course": "MATH 2130",
+      "section": "B01",
+      "crn": "23852",
+      "type": "tutorial",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "T",
+          "start": "11:30",
+          "end": "12:45"
+        }
+      ]
+    },
+    {
+      "course": "MATH 2130",
+      "section": "B02",
+      "crn": "23853",
+      "type": "tutorial",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "T",
+          "start": "11:30",
+          "end": "12:45"
+        }
+      ]
+    },
+    {
+      "course": "MATH 2132",
+      "section": "A01",
+      "crn": "11175",
+      "type": "lecture",
+      "instructor": "Dinamo Djounvouna",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "08:30",
+          "end": "09:20"
+        }
+      ]
+    },
+    {
+      "course": "MATH 2132",
+      "section": "A02",
+      "crn": "25921",
+      "type": "lecture",
+      "instructor": "Andrii Arman",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "08:30",
+          "end": "09:45"
+        }
+      ]
+    },
+    {
+      "course": "MATH 2132",
+      "section": "B01",
+      "crn": "23854",
+      "type": "tutorial",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "11:30",
+          "end": "12:45"
+        }
+      ]
+    },
+    {
+      "course": "MATH 2132",
+      "section": "B02",
+      "crn": "25922",
+      "type": "tutorial",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "11:30",
+          "end": "12:45"
+        }
+      ]
+    },
+    {
+      "course": "MATH 3132",
+      "section": "A01",
+      "crn": "11176",
+      "type": "lecture",
+      "instructor": "Donald Trim",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "08:30",
+          "end": "09:20"
+        }
+      ]
+    },
+    {
+      "course": "MATH 3132",
+      "section": "B01",
+      "crn": "23857",
+      "type": "tutorial",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "11:30",
+          "end": "12:45"
+        }
+      ]
+    },
+    {
+      "course": "PHYS 1070",
+      "section": "A01",
+      "crn": "14741",
+      "type": "lecture",
+      "instructor": "Savino Longo",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "13:30",
+          "end": "14:20"
+        }
+      ]
+    },
+    {
+      "course": "PHYS 1070",
+      "section": "B01",
+      "crn": "14742",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "M",
+          "start": "08:30",
+          "end": "11:25"
+        }
+      ]
+    },
+    {
+      "course": "STAT 2220",
+      "section": "A01",
+      "crn": "10100",
+      "type": "lecture",
+      "instructor": "Tessa Reimer",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "11:30",
+          "end": "12:20"
+        }
+      ]
+    },
+    {
+      "course": "STAT 2220",
+      "section": "B01",
+      "crn": "23835",
+      "type": "lab",
+      "instructor": null,
+      "meetings": [
+        {
+          "days": "R",
+          "start": "08:30",
+          "end": "09:45"
+        }
+      ]
+    },
+    {
+      "course": "CHEM 1110",
+      "section": "A01",
+      "crn": "21157",
+      "type": "lecture",
+      "instructor": "Hans Schreckenbach",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "13:00",
+          "end": "14:15"
+        }
+      ]
+    },
+    {
+      "course": "CHEM 1110",
+      "section": "A02",
+      "crn": "21158",
+      "type": "lecture",
+      "instructor": "April Johnson",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "10:30",
+          "end": "11:20"
+        }
+      ]
+    },
+    {
+      "course": "CHEM 1126",
+      "section": "A01",
+      "crn": "21184",
+      "type": "lab",
+      "instructor": "Olesya Fedoryak",
+      "meetings": [
+        {
+          "days": "M",
+          "start": "14:30",
+          "end": "17:20",
+          "alternating": true
+        }
+      ]
+    },
+    {
+      "course": "CHEM 1126",
+      "section": "A02",
+      "crn": "21185",
+      "type": "lab",
+      "instructor": "Olesya Fedoryak",
+      "meetings": [
+        {
+          "days": "W",
+          "start": "14:30",
+          "end": "17:20",
+          "alternating": true
+        }
+      ]
+    },
+    {
+      "course": "CHEM 1126",
+      "section": "A03",
+      "crn": "21186",
+      "type": "lab",
+      "instructor": "Olesya Fedoryak",
+      "meetings": [
+        {
+          "days": "F",
+          "start": "14:30",
+          "end": "17:20",
+          "alternating": true
+        }
+      ]
+    },
+    {
+      "course": "ENG 2040",
+      "section": "A01",
+      "crn": "13823",
+      "type": "lecture",
+      "instructor": "Kari Zacharias",
+      "meetings": [
+        {
+          "days": "F",
+          "start": "12:30",
+          "end": "13:20"
+        },
+        {
+          "days": "W",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "ENG 2040",
+      "section": "A02",
+      "crn": "20422",
+      "type": "lecture",
+      "instructor": "Aidan Topping",
+      "meetings": [
+        {
+          "days": "W",
+          "start": "12:30",
+          "end": "13:20"
+        },
+        {
+          "days": "M",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "ENG 2040",
+      "section": "A03",
+      "crn": "26962",
+      "type": "lecture",
+      "instructor": "Stephanie Hladik",
+      "meetings": [
+        {
+          "days": "W",
+          "start": "12:30",
+          "end": "13:20"
+        },
+        {
+          "days": "M",
+          "start": "14:30",
+          "end": "17:15"
+        }
+      ]
+    },
+    {
+      "course": "ENG 3000",
+      "section": "A01",
+      "crn": "16149",
+      "type": "lecture",
+      "instructor": "Farhoud Delijani",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "13:00",
+          "end": "14:20"
+        }
+      ]
+    },
+    {
+      "course": "ENG 3000",
+      "section": "A02",
+      "crn": "16150",
+      "type": "lecture",
+      "instructor": "Giuseppe Grande",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "13:30",
+          "end": "14:20"
+        }
+      ]
+    },
+    {
+      "course": "ENG 3020",
+      "section": "A01",
+      "crn": "17753",
+      "type": "lecture",
+      "instructor": "Farhoud Delijani",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "12:30",
+          "end": "13:20"
+        }
+      ]
+    },
+    {
+      "course": "INDG 1220",
+      "section": "A01",
+      "crn": "22570",
+      "type": "lecture",
+      "instructor": "Cary Miller",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "10:00",
+          "end": "11:15"
+        }
+      ]
+    },
+    {
+      "course": "INDG 1220",
+      "section": "A02",
+      "crn": "22571",
+      "type": "lecture",
+      "instructor": "TBA",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "11:30",
+          "end": "12:45"
+        }
+      ]
+    },
+    {
+      "course": "INDG 1220",
+      "section": "A03",
+      "crn": "22572",
+      "type": "lecture",
+      "instructor": "TBA",
+      "meetings": [
+        {
+          "days": "TR",
+          "start": "13:00",
+          "end": "14:15"
+        }
+      ]
+    },
+    {
+      "course": "INDG 1220",
+      "section": "A05",
+      "crn": "25914",
+      "type": "lecture",
+      "instructor": "Honoure Black",
+      "meetings": [
+        {
+          "days": "MWF",
+          "start": "10:30",
+          "end": "11:20"
+        }
+      ]
+    },
+    {
+      "course": "INDG 1220",
+      "section": "D01",
+      "crn": "22573",
+      "type": "lecture",
+      "instructor": "Lindsay Bacala",
+      "meetings": []
+    }
+  ]
+}
