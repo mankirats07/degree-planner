@@ -12,18 +12,18 @@ import { checkModel } from '../plan/models';
 import { SyncMenu } from './SyncMenu';
 import { useSync } from '../sync/useSync';
 import { UpdateBanner } from './UpdateBanner';
+import { Explore, type Lens } from './Explore';
 
 // The graph's layout engine is big (~1.5 MB), so it loads only when the Graph tab is first opened.
 const Graph = lazy(() => import('./Graph').then(m => ({ default: m.Graph })));
 
-type Tab = 'board' | 'planner' | 'electives' | 'compare' | 'graph' | 'ranking';
+// Four everyday tabs; the occasional analysis views live inside Explore.
+type Tab = 'board' | 'planner' | 'electives' | 'explore';
 const TABS: { key: Tab; label: string; icon: string }[] = [
   { key: 'board', label: 'Terms', icon: '▦' },
   { key: 'planner', label: 'Auto-plan', icon: '✦' },
   { key: 'electives', label: 'Electives', icon: '★' },
-  { key: 'compare', label: 'Models', icon: '⇄' },
-  { key: 'graph', label: 'Graph', icon: '◉' },
-  { key: 'ranking', label: 'Priority', icon: '☰' },
+  { key: 'explore', label: 'Explore', icon: '◉' },
 ];
 
 export function App() {
@@ -31,6 +31,7 @@ export function App() {
   const { plan, update, replace, reset } = usePlan(cat);
   const sync = useSync(cat, plan, replace);
   const [tab, setTab] = useState<Tab>('board');
+  const [lens, setLens] = useState<Lens>('models');
   const [selected, setSelected] = useState<string | null>(null);
   /** Official model shown as badges on the Terms board (null = none). */
   const [overlay, setOverlay] = useState<string | null>(null);
@@ -54,9 +55,15 @@ export function App() {
           {tab === 'board' && <Board cat={cat} plan={plan} update={update} onSelect={setSelected} overlay={overlayCheck} onClearOverlay={() => setOverlay(null)} />}
           {tab === 'planner' && <Planner cat={cat} plan={plan} update={update} onApplied={() => setTab('board')} />}
           {tab === 'electives' && <Electives cat={cat} plan={plan} update={update} onSelect={setSelected} />}
-          {tab === 'compare' && <Compare cat={cat} plan={plan} overlay={overlay} setOverlay={setOverlay} onSelect={setSelected} />}
-          {tab === 'graph' && <Suspense fallback={<p className="muted pad">Loading the graph…</p>}><Graph cat={cat} plan={plan} selected={selected} onSelect={setSelected} /></Suspense>}
-          {tab === 'ranking' && <Ranking cat={cat} plan={plan} onSelect={setSelected} />}
+          {tab === 'explore' && (
+            <Explore
+              lens={lens}
+              setLens={setLens}
+              models={<Compare cat={cat} plan={plan} overlay={overlay} setOverlay={setOverlay} onSelect={setSelected} />}
+              graph={<Suspense fallback={<p className="muted pad">Loading the graph…</p>}><Graph cat={cat} plan={plan} selected={selected} onSelect={setSelected} /></Suspense>}
+              priority={<Ranking cat={cat} plan={plan} onSelect={setSelected} />}
+            />
+          )}
         </div>
         {selected && <CourseDetail cat={cat} plan={plan} code={selected} onSelect={setSelected} onClose={() => setSelected(null)} update={update} />}
       </main>

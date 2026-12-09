@@ -24,8 +24,6 @@ interface Props {
 
 const KINDS: Kind[] = ['core', 'math-sci', 'comp', 'te', 'coop'];
 const POOL = '__pool';
-/** How many unplaced courses to show before "Show all". */
-const POOL_PREVIEW = 8;
 
 /** Small stacked bar: total heaviness per kind. Full width = max courses × weight 5. */
 function BalanceBar({ r, max }: { r: TermReport; max: number }) {
@@ -34,6 +32,41 @@ function BalanceBar({ r, max }: { r: TermReport; max: number }) {
       <div className="bal-bar">{KINDS.map(k => r.mix[k] ? <span key={k} className={`k-${k}`} style={{ width: `${(r.mix[k]! / max) * 100}%` }} /> : null)}</div>
       <span className="small muted">load {r.weight}</span>
     </div>
+  );
+}
+
+
+/**
+ * The whole degree as one load profile: a bar per term (height = heaviness, colour = course kinds),
+ * grouped by school year, ending at the graduation term. Each year links to its row below.
+ */
+function DegreeProfile({ years, terms, reports, grad, max, yearOf }: {
+  years: number[]; terms: string[]; reports: Record<string, TermReport>; grad: string | null; max: number; yearOf: (t: string) => number;
+}) {
+  // Until the plan is complete, show every term on the board so empty years read as gaps to fill.
+  const last = grad ?? terms[terms.length - 1];
+  if (!last) return null;
+  const shown = terms.filter(t => t <= last);
+  return (
+    <nav className="degree-profile" aria-label="Load per term, to graduation">
+      {years.filter(y => shown.some(t => yearOf(t) === y)).map(y => (
+        <a key={y} href={`#y-${y}`} className="dp-year">
+          <span className="dp-terms">
+            {shown.filter(t => yearOf(t) === y).map(t => {
+              const r = reports[t];
+              return (
+                <span key={t} className={`dp-term season-${seasonOf(t)} ${t === grad ? 'grad' : ''}`} title={`${termLabel(t)}: ${r.codes.length} courses, ${r.ch} ch, load ${r.weight}`}>
+                  <span className="dp-bar">
+                    {KINDS.map(k => r.mix[k] ? <i key={k} className={`k-${k}`} style={{ height: `${(r.mix[k]! / max) * 100}%` }} /> : null)}
+                  </span>
+                </span>
+              );
+            })}
+          </span>
+          <span className="dp-label">{y}–{String(y + 1).slice(2)}</span>
+        </a>
+      ))}
+    </nav>
   );
 }
 
@@ -99,74 +132,128 @@ export function Board({ cat, plan, update, onSelect, overlay, onClearOverlay }: 
     );
   };
 
+  const toggleSummer = (s: string, on: boolean) =>
+    update(p => ({ ...p, summers: on ? p.summers.filter(x => x !== s) : [...p.summers, s] }));
+  const possibleSummers = summerTerms(cat, plan);
+  const s = plan.settings;
+
+  /** One term's column inside its school-year row. */
+  const termCell = (t: string) => {
+    const r = reports[t];
+    const me = cat.me.terms[t];
+    const errs = r.issues.filter(i => i.severity === 'error');
+    const warns = r.issues.filter(i => i.severity === 'warning' && !i.course && i.kind !== 'forecast');
+    const isSummer = seasonOf(t) === 'S';
+    return (
+      <section key={t} className={`col season-${seasonOf(t)} ${dragOver === t ? 'over' : ''} ${errs.length ? 'has-err' : ''} ${t === grad ? 'is-grad' : ''}`} {...dropProps(t)} aria-label={termLabel(t)}>
+        <header className="col-head">
+          <div className="col-title">
+            <h3>{termLabel(t)}</h3>
+            <span className="col-count"><b>{r.codes.length}</b> · {r.ch} ch</span>
+          </div>
+          <div className="tags">
+            {t === grad && <span className="tag grad">Last term</span>}
+            {me && <span className={`tag st-${me.status}`}>{me.status === 'in-progress' ? 'In progress' : 'Registered'}</span>}
+            {r.isCoop && <span className="tag">Co-op</span>}
+            {r.forecast && <span className="tag forecast" title={r.source}>Forecast times</span>}
+            {!cat.scheduleFor(t) && <span className="tag">No timetable</span>}
+            {isSummer && !r.codes.length && <button className="tag tag-btn" onClick={() => toggleSummer(t, true)} aria-label={`Remove ${termLabel(t)}`}>Remove</button>}
+          </div>
+          {r.codes.length > 0 && <BalanceBar r={r} max={balMax} />}
+        </header>
+        <ul className="cards">{r.codes.map(c => card(c, t, r))}</ul>
+        {!r.codes.length && <p className="small muted drop-hint">Drop courses here</p>}
+        {(errs.length > 0 || warns.length > 0) && (
+          <ul className="issues">
+            {errs.map((i, k) => <li key={k} className="err">{i.text}</li>)}
+            {warns.map((i, k) => <li key={'w' + k} className="warnf">{i.text}</li>)}
+          </ul>
+        )}
+        {r.codes.length > 0 && cat.scheduleFor(t) && (
+          <button className="ghost small wk-toggle" onClick={() => setWeek(w => ({ ...w, [t]: !w[t] }))} aria-expanded={!!week[t]} aria-controls={`week-${t}`}>
+            {week[t] ? 'Hide week' : 'Week view'}
+          </button>
+        )}
+      </section>
+    );
+  };
+
+  // Group terms into school years: Fall Y, Winter Y+1, Summer Y+1.
+  const yearOf = (t: string) => +t.slice(0, 4) - (seasonOf(t) === 'F' ? 0 : 1);
+  const firstYear = Math.min(...terms.map(yearOf));
+  const lastYear = Math.max(...terms.map(yearOf));
+  const gradYear = grad ? yearOf(grad) : null;
+  const years: number[] = [];
+  for (let y = firstYear; y <= lastYear; y++) {
+    // After graduation, only show a year if something is placed in it.
+    if (gradYear !== null && y > gradYear && !terms.some(t => yearOf(t) === y && reports[t].codes.length)) continue;
+    years.push(y);
+  }
+
   return (
     <div className="board-wrap">
       <div className="board-bar">
         <div className="board-summary">
-          <b>{grad ? `Finishes ${termLabel(grad)}` : `${pool.length} course${pool.length === 1 ? '' : 's'} not planned yet`}</b>
+          <h2 className="board-verdict">{grad ? `Finishes ${termLabel(grad)}` : `${pool.length} course${pool.length === 1 ? '' : 's'} not planned yet`}</h2>
           <span className={errorCount ? 'err' : 'ok'}>{errorCount ? `${errorCount} problem${errorCount === 1 ? '' : 's'}` : 'No problems'}</span>
           <span className="muted">{doneCount} done</span>
           {overlay && <span className="chip">Overlay: {overlay.label} <button className="x" onClick={onClearOverlay} aria-label="Hide model overlay">✕</button></span>}
         </div>
-        <div className="board-settings">
-          <label>Courses/term <input type="number" min={1} max={8} value={plan.settings.minCourses} onChange={e => update(p => ({ ...p, settings: { ...p.settings, minCourses: +e.target.value } }))} />
-            –<input type="number" min={1} max={8} value={plan.settings.maxCourses} onChange={e => update(p => ({ ...p, settings: { ...p.settings, maxCourses: +e.target.value } }))} /></label>
-          <label>Max credit hours <input type="number" min={3} max={30} value={plan.settings.maxCH} onChange={e => update(p => ({ ...p, settings: { ...p.settings, maxCH: +e.target.value } }))} /></label>
-          <span className="summers">
-            {summerTerms(cat, plan).map(s => {
-              const on = plan.summers.includes(s);
-              return <button key={s} className={`toggle ${on ? 'on' : ''}`} aria-pressed={on} onClick={() => update(p => ({ ...p, summers: on ? p.summers.filter(x => x !== s) : [...p.summers, s] }))}>{on ? '✓ ' : '+ '}{termLabel(s)}</button>;
-            })}
-          </span>
-        </div>
+        <DegreeProfile years={years} terms={terms} reports={reports} grad={grad} max={balMax} yearOf={yearOf} />
+        <details className="limits">
+          <summary>Limits: {s.minCourses}–{s.maxCourses} courses · {s.maxCH} ch a term</summary>
+          <div className="limits-body">
+            <label>Courses per term <input type="number" min={1} max={8} value={s.minCourses} onChange={e => update(p => ({ ...p, settings: { ...p.settings, minCourses: +e.target.value } }))} aria-label="Fewest courses per term" />
+              to <input type="number" min={1} max={8} value={s.maxCourses} onChange={e => update(p => ({ ...p, settings: { ...p.settings, maxCourses: +e.target.value } }))} aria-label="Most courses per term" /></label>
+            <label>Most credit hours <input type="number" min={3} max={30} value={s.maxCH} onChange={e => update(p => ({ ...p, settings: { ...p.settings, maxCH: +e.target.value } }))} /></label>
+          </div>
+        </details>
       </div>
 
-      <div className="board">
-        {/* Unplaced courses */}
-        <section className={`col pool ${dragOver === POOL ? 'over' : ''}`} {...dropProps(POOL)}>
-          <header className="col-head"><h3>Not planned <span className="muted">({pool.length})</span></h3><p className="small muted">Highest priority first. Drag into a term, or use ⋯</p></header>
-          <ul className="cards">{(poolOpen ? pool : pool.slice(0, POOL_PREVIEW)).map(c => card(c, null))}</ul>
-          {pool.length > POOL_PREVIEW && (
-            <button className="ghost small wk-toggle" onClick={() => setPoolOpen(o => !o)}>{poolOpen ? 'Show fewer' : `Show all ${pool.length}`}</button>
+      <div className="board-grid">
+        {/* Unplaced courses: a rail beside the years on wide screens, a short list on phones */}
+        <section className={`col pool ${dragOver === POOL ? 'over' : ''} ${poolOpen ? 'open' : ''} ${pool.length ? '' : 'empty'}`} {...dropProps(POOL)} aria-label="Not planned">
+          <header className="col-head">
+            <div className="col-title"><h2>Not planned</h2><span className="col-count"><b>{pool.length}</b></span></div>
+            <p className="small muted">{pool.length ? 'Highest priority first. Drag into a term, or use ⋯' : 'Everything is placed.'}</p>
+          </header>
+          <ul className="cards">{pool.map(c => card(c, null))}</ul>
+          {pool.length > 3 && (
+            <button className="ghost small wk-toggle pool-more" onClick={() => setPoolOpen(o => !o)} aria-expanded={poolOpen}>{poolOpen ? 'Show fewer' : `Show all ${pool.length}`}</button>
           )}
-          {!pool.length && <p className="small muted">Everything is placed.</p>}
         </section>
 
-        {terms.map(t => {
-          const r = reports[t];
-          const me = cat.me.terms[t];
-          const errs = r.issues.filter(i => i.severity === 'error');
-          const warns = r.issues.filter(i => i.severity === 'warning' && !i.course && i.kind !== 'forecast');
-          return (
-            <section key={t} className={`col season-${seasonOf(t)} ${dragOver === t ? 'over' : ''} ${errs.length ? 'has-err' : ''}`} {...dropProps(t)}>
-              <header className="col-head">
-                <h3>{termLabel(t)}</h3>
-                <div className="tags">
-                  {me && <span className={`tag st-${me.status}`}>{me.status === 'in-progress' ? 'In progress' : 'Registered'}</span>}
-                  {r.isCoop && <span className="tag">Co-op</span>}
-                  {r.forecast && <span className="tag forecast" title={r.source}>Forecast times</span>}
-                  {!cat.scheduleFor(t) && <span className="tag">No timetable</span>}
-                </div>
-                <p className="small"><b>{r.codes.length}</b> course{r.codes.length === 1 ? '' : 's'} · <b>{r.ch}</b> ch</p>
-                {r.codes.length > 0 && <BalanceBar r={r} max={balMax} />}
-              </header>
-              <ul className="cards">{r.codes.map(c => card(c, t, r))}</ul>
-              {!r.codes.length && <p className="small muted drop-hint">Drop courses here</p>}
-              {(errs.length > 0 || warns.length > 0) && (
-                <ul className="issues">
-                  {errs.map((i, k) => <li key={k} className="err">{i.text}</li>)}
-                  {warns.map((i, k) => <li key={'w' + k} className="warnf">{i.text}</li>)}
-                </ul>
-              )}
-              {r.codes.length > 0 && (
-                <button className="ghost small wk-toggle" onClick={() => setWeek(w => ({ ...w, [t]: !w[t] }))} aria-expanded={!!week[t]}>
-                  {week[t] ? 'Hide week' : 'Week view'}
-                </button>
-              )}
-              {week[t] && <WeekView cat={cat} plan={plan} report={r} update={update} onSelect={onSelect} />}
-            </section>
-          );
-        })}
+        <div className="years">
+          {years.map(y => {
+            const fall = `${y}90`, winter = `${y + 1}10`, summer = `${y + 1}50`;
+            const openWeeks = [fall, winter, summer].filter(t => week[t] && terms.includes(t));
+            return (
+              <section key={y} id={`y-${y}`} className="year" aria-label={`School year ${y}–${y + 1}`}>
+                <header className="year-head">
+                  <h2>{y}–{String(y + 1).slice(2)}</h2>
+                  {(() => {
+                    const ts = [fall, winter, summer].filter(t => terms.includes(t));
+                    const n = ts.reduce((a, t) => a + reports[t].codes.length, 0);
+                    const ch = ts.reduce((a, t) => a + reports[t].ch, 0);
+                    return <span className="year-sum">{n} course{n === 1 ? '' : 's'} · {ch} ch</span>;
+                  })()}
+                </header>
+                {[fall, winter].map(t => (terms.includes(t) ? termCell(t) : <div key={t} className="col-gap" aria-hidden />))}
+                {terms.includes(summer)
+                  ? termCell(summer)
+                  : possibleSummers.includes(summer)
+                    ? <button className="summer-add" onClick={() => toggleSummer(summer, false)}>+ Add {termLabel(summer)}</button>
+                    : <div className="col-gap" aria-hidden />}
+                {openWeeks.map(t => (
+                  <div key={t} id={`week-${t}`} className="week-row">
+                    <h3 className="week-title">Week · {termLabel(t)}</h3>
+                    <WeekView cat={cat} plan={plan} report={reports[t]} update={update} onSelect={onSelect} />
+                  </div>
+                ))}
+              </section>
+            );
+          })}
+        </div>
       </div>
       <p className="board-legend small muted">
         {KINDS.filter(k => k !== 'coop').map(k => <span key={k}><i className={`k-${k}`} />{KIND_LABEL[k]}</span>)}
