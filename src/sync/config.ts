@@ -9,4 +9,12 @@
 // While this is null the app works fully offline and the Sync menu says sync isn't set up.
 import type { FirebaseOptions } from 'firebase/app';
 
-export const firebaseConfig: FirebaseOptions | null = null;
+export const firebaseConfig: FirebaseOptions | null = {
+  apiKey: "AIzaSyDDf_FNP6LpETd59g6swzQ0AzMloClpAkQ",
+  authDomain: "degree-planner-36e13.firebaseapp.com",
+  projectId: "degree-planner-36e13",
+  storageBucket: "degree-planner-36e13.firebasestorage.app",
+  messagingSenderId: "291943531950",
+  appId: "1:291943531950:web:3e56b4bc9257b33444b43f",
+  measurementId: "G-75DC039YK8",
+};
