@@ -13,7 +13,7 @@ const BUDGET_MS = 9500;
 interface Props {
   cat: Catalog;
   plan: PlanState;
-  update: (f: (p: PlanState) => PlanState) => void;
+  update: (f: (p: PlanState) => PlanState, label?: string) => void;
   onApplied: () => void;
 }
 
@@ -59,7 +59,7 @@ export function Planner({ cat, plan, update, onApplied }: Props) {
       at: r.at,
       summers: [...new Set([...p.summers.filter(s => Object.values(r.at).includes(s)), ...r.variant.summers.filter(s => Object.values(r.at).includes(s))])],
       settings: { ...p.settings, ...r.variant.settings },
-    }));
+    }), `Applied “${r.variant.label}”`);
     onApplied();
   }
 
@@ -77,10 +77,10 @@ export function Planner({ cat, plan, update, onApplied }: Props) {
         <div className="coop">
           <span className="small"><b>Co-op work terms</b> (block a whole term):</span>
           {coopTerms.map(c => (
-            <span key={c.code} className="chip">{c.code} · {termLabel(c.term)} <button className="x" aria-label={`Remove ${c.code}`} onClick={() => update(p => moveCourse(p, c.code, null))}>✕</button></span>
+            <span key={c.code} className="chip">{c.code} · {termLabel(c.term)} <button className="x" aria-label={`Remove ${c.code}`} onClick={() => update(p => moveCourse(p, c.code, null), `Removed co-op ${c.code}`)}>✕</button></span>
           ))}
           {nextCoop && (
-            <select value="" onChange={e => e.target.value && update(p => moveCourse(p, nextCoop, e.target.value))} aria-label="Add a co-op work term">
+            <select value="" onChange={e => e.target.value && update(p => moveCourse(p, nextCoop, e.target.value), `Added co-op ${nextCoop} in ${termLabel(e.target.value)}`)} aria-label="Add a co-op work term">
               <option value="">+ Add work term…</option>
               {futureTerms.filter(t => !coursesIn(cat, plan, t).some(c => cat.courses[c].coop)).map(t => <option key={t} value={t}>{termLabel(t)}</option>)}
             </select>

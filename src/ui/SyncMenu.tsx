@@ -8,7 +8,7 @@ import { parsePlanJson } from './usePlan';
 interface Props {
   cat: Catalog;
   plan: PlanState;
-  update: (f: (p: PlanState) => PlanState) => void;
+  update: (f: (p: PlanState) => PlanState, label?: string) => void;
   reset: () => void;
   sync: { status: SyncStatus; signIn: () => void; signOut: () => void };
 }
@@ -29,7 +29,7 @@ export function SyncMenu({ cat, plan, update, reset, sync }: Props) {
   const backup = readBackup();
 
   /** Replace the plan with `p`, keeping the current one as the backup. Stamped "now" so it syncs out. */
-  const swapIn = (p: PlanState) => { saveBackup(plan); update(() => p); };
+  const swapIn = (p: PlanState, label: string) => { saveBackup(plan); update(() => p, label); };
 
   const download = () => {
     const blob = new Blob([JSON.stringify(plan, null, 2) + '\n'], { type: 'application/json' });
@@ -45,7 +45,7 @@ export function SyncMenu({ cat, plan, update, reset, sync }: Props) {
     try {
       const p = parsePlanJson(await f.text(), cat);
       if (confirm(`Replace your plan with the one in "${f.name}"?\n\nYour current plan is kept as a backup (Sync menu → Restore backup).`)) {
-        swapIn(p);
+        swapIn(p, `Loaded ${f.name}`);
         setMsg(`Loaded ${f.name}.`);
       }
     } catch (e) { setMsg((e as Error).message); }
@@ -77,7 +77,7 @@ export function SyncMenu({ cat, plan, update, reset, sync }: Props) {
           <button onClick={() => file.current?.click()}>⬆ Load plan from file…</button>
           <input ref={file} type="file" accept="application/json,.json" hidden onChange={e => e.target.files?.[0] && load(e.target.files[0])} />
           {backup && <button onClick={() => {
-            if (confirm(`Restore the backup from ${new Date(backup.updatedAt).toLocaleString()}? Your current plan becomes the backup.`)) { swapIn(parsePlanJson(JSON.stringify(backup), cat)); close(); }
+            if (confirm(`Restore the backup from ${new Date(backup.updatedAt).toLocaleString()}? Your current plan becomes the backup.`)) { swapIn(parsePlanJson(JSON.stringify(backup), cat), 'Restored the backup'); close(); }
           }}>↺ Restore backup</button>}
           <button className="ghost" onClick={() => {
             if (confirm('Reset the plan to your record in data/me.json? Your current plan is kept as a backup.')) { saveBackup(plan); reset(); close(); }

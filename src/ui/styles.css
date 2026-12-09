@@ -36,6 +36,9 @@
   --t-body: 15px;
   --t-label: 13px;
   --t-micro: 11.5px;
+
+  /* Spacing steps */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-6: 24px; --sp-8: 32px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -234,7 +237,7 @@ button.chip { margin-left: 0; }
 
 /* ---------- Term board ---------- */
 /* Spacing scale (4px base): 4 · 8 · 12 · 16 · 24 · 32. Tight inside a term, generous between school years. */
-.board-wrap { --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-6: 24px; --sp-8: 32px; padding: var(--sp-4) var(--sp-6) var(--sp-8); }
+.board-wrap { padding: var(--sp-4) var(--sp-6) var(--sp-8); }
 .board-bar { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; margin-bottom: var(--sp-6); }
 .board-summary { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); align-items: baseline; font-size: var(--t-body); }
 .board-verdict { font-size: var(--t-display); font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; }
@@ -497,3 +500,15 @@ button.chip { margin-left: 0; }
   .dp-terms { height: 48px; }
   .dp-year { min-width: 60px; }
 }
+
+/* ---------- Undo bar ---------- */
+/* Inverted (ink on paper flipped) so it reads as a transient system message, not part of the plan. */
+.undo-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 61; display: flex; align-items: center; gap: var(--sp-2); width: max-content; max-width: min(560px, 94vw); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); border-radius: 12px; background: var(--ink); color: var(--bg); box-shadow: 0 8px 24px rgb(0 0 0 / .3); font-size: var(--t-body); }
+.undo-label { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+.undo-btn { flex: none; min-height: 36px; padding: 0 var(--sp-4); border: 0; border-radius: 8px; background: transparent; color: var(--bg); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.undo-btn:hover, .undo-btn:focus-visible { background: color-mix(in srgb, var(--bg) 14%, transparent); }
+.undo-bar .ghost { flex: none; color: var(--bg); background: transparent; border: 0; min-width: 36px; min-height: 36px; opacity: .75; }
+@media (max-width: 720px) { .undo-bar { bottom: calc(70px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: no-preference) { .undo-bar { animation: undo-in .18s ease-out; } }
+@keyframes undo-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+.limits-body input[aria-invalid] { border-color: var(--err); }

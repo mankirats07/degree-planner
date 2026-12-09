@@ -15,7 +15,7 @@ interface Props {
   code: string;
   onSelect: (c: string) => void;
   onClose: () => void;
-  update: (f: (p: PlanState) => PlanState) => void;
+  update: (f: (p: PlanState) => PlanState, label?: string) => void;
 }
 
 /** A requirement as clickable course chips, coloured by status. */

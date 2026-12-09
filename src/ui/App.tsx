@@ -12,6 +12,7 @@ import { checkModel } from '../plan/models';
 import { SyncMenu } from './SyncMenu';
 import { useSync } from '../sync/useSync';
 import { UpdateBanner } from './UpdateBanner';
+import { UndoBar } from './UndoBar';
 import { Explore, type Lens } from './Explore';
 
 // The graph's layout engine is big (~1.5 MB), so it loads only when the Graph tab is first opened.
@@ -28,7 +29,7 @@ const TABS: { key: Tab; label: string; icon: string }[] = [
 
 export function App() {
   const cat = catalog;
-  const { plan, update, replace, reset } = usePlan(cat);
+  const { plan, update, replace, reset, undo, canUndo, lastAction, dismissAction } = usePlan(cat);
   const sync = useSync(cat, plan, replace);
   const [tab, setTab] = useState<Tab>('board');
   const [lens, setLens] = useState<Lens>('models');
@@ -67,6 +68,7 @@ export function App() {
         </div>
         {selected && <CourseDetail cat={cat} plan={plan} code={selected} onSelect={setSelected} onClose={() => setSelected(null)} update={update} />}
       </main>
+      <UndoBar action={lastAction} canUndo={canUndo} undo={undo} dismiss={dismissAction} />
       <UpdateBanner />
     </div>
   );

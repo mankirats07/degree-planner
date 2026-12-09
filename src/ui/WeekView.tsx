@@ -18,7 +18,7 @@ interface Props {
   cat: Catalog;
   plan: PlanState;
   report: TermReport;
-  update: (f: (p: PlanState) => PlanState) => void;
+  update: (f: (p: PlanState) => PlanState, label?: string) => void;
   onSelect: (c: string) => void;
 }
 

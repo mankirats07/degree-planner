@@ -8,7 +8,7 @@ import { electiveSummary, toggleElective } from '../plan/electives';
 import { DAY_NAME } from '../sched/meetings';
 import { SEASON_WORD } from './status';
 
-interface Props { cat: Catalog; plan: PlanState; update: (f: (p: PlanState) => PlanState) => void; onSelect: (c: string) => void }
+interface Props { cat: Catalog; plan: PlanState; update: (f: (p: PlanState) => PlanState, label?: string) => void; onSelect: (c: string) => void }
 
 function Reqs({ r, st, onSelect }: { r: Req; st: Record<string, Status>; onSelect: (c: string) => void }) {
   if (typeof r === 'string') return <button className={`chip st-${st[r] ?? 'locked'}`} onClick={() => onSelect(r)}>{r}</button>;

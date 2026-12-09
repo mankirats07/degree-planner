@@ -1,6 +1,6 @@
 // TERM BOARD — one column per term. Drag courses between terms (mouse), or use each card's
 // "Move to" menu (phone). Every term re-validates live; problems are listed in plain words.
-import { useMemo, useState, type DragEvent } from 'react';
+import { useEffect, useMemo, useState, type DragEvent } from 'react';
 import type { Catalog } from '../model/catalog';
 import type { Kind } from '../model/types';
 import { seasonOf, termLabel } from '../model/terms';
@@ -15,7 +15,7 @@ import { KIND_LABEL } from './status';
 interface Props {
   cat: Catalog;
   plan: PlanState;
-  update: (f: (p: PlanState) => PlanState) => void;
+  update: (f: (p: PlanState) => PlanState, label?: string) => void;
   onSelect: (c: string) => void;
   /** An official model to show as badges on each card ("Model A: F27"). */
   overlay?: ModelCheck | null;
@@ -70,6 +70,24 @@ function DegreeProfile({ years, terms, reports, grad, max, yearOf }: {
   );
 }
 
+/** A number field that lets you type freely and applies the value once it's a whole number in range;
+ *  on leaving the field, anything else snaps back into range (or to the last good value if blank). */
+function NumField({ value, min, max, onCommit, label }: { value: number; min: number; max: number; onCommit: (v: number) => void; label: string }) {
+  const [draft, setDraft] = useState(String(value));
+  useEffect(() => setDraft(String(value)), [value]);
+  const ok = (t: string) => /^\d+$/.test(t) && +t >= min && +t <= max;
+  return (
+    <input type="number" inputMode="numeric" min={min} max={max} value={draft} aria-label={label} aria-invalid={!ok(draft) || undefined}
+      onChange={e => { setDraft(e.target.value); if (ok(e.target.value) && +e.target.value !== value) onCommit(+e.target.value); }}
+      onBlur={() => {
+        const n = Math.round(Number(draft));
+        const v = draft.trim() === '' || !Number.isFinite(n) ? value : Math.min(max, Math.max(min, n));
+        setDraft(String(v));
+        if (v !== value) onCommit(v);
+      }} />
+  );
+}
+
 export function Board({ cat, plan, update, onSelect, overlay, onClearOverlay }: Props) {
   const terms = useMemo(() => boardTerms(cat, plan), [cat, plan]);
   const reports = useMemo(() => Object.fromEntries(terms.map(t => [t, termReport(cat, plan, t)])), [cat, plan, terms]);
@@ -83,7 +101,7 @@ export function Board({ cat, plan, update, onSelect, overlay, onClearOverlay }: 
   const [poolOpen, setPoolOpen] = useState(false);
   const balMax = plan.settings.maxCourses * 5;
 
-  const move = (code: string, to: string) => update(p => moveCourse(p, code, to === POOL ? null : to));
+  const move = (code: string, to: string) => update(p => moveCourse(p, code, to === POOL ? null : to), to === POOL ? `Moved ${code} to Not planned` : `Moved ${code} to ${termLabel(to)}`);
   const onDrop = (to: string) => (e: DragEvent) => {
     e.preventDefault();
     setDragOver(null);
@@ -108,6 +126,7 @@ export function Board({ cat, plan, update, onSelect, overlay, onClearOverlay }: 
         className={`card k-${kindOf(cat, plan, code)} ${errs.length ? 'bad' : ''}`}
         draggable
         onDragStart={e => { e.dataTransfer.setData('text/course', code); e.dataTransfer.effectAllowed = 'move'; }}
+        onDragEnd={() => setDragOver(null)}
       >
         <button className="card-main" onClick={() => onSelect(code)} title={c.title}>
           <span className="card-code">{code}{pinned && <span title="Sections pinned"> 📌</span>}</span>
@@ -133,7 +152,14 @@ export function Board({ cat, plan, update, onSelect, overlay, onClearOverlay }: 
   };
 
   const toggleSummer = (s: string, on: boolean) =>
-    update(p => ({ ...p, summers: on ? p.summers.filter(x => x !== s) : [...p.summers, s] }));
+    update(p => ({ ...p, summers: on ? p.summers.filter(x => x !== s) : [...p.summers, s] }), on ? `Removed ${termLabel(s)}` : `Added ${termLabel(s)}`);
+  /** Apply a limit (already clamped by NumField), keeping fewest ≤ most courses. */
+  const setLimit = (key: 'minCourses' | 'maxCourses' | 'maxCH', v: number) => update(p => {
+    const st = { ...p.settings, [key]: v };
+    if (key === 'minCourses' && st.minCourses > st.maxCourses) st.maxCourses = st.minCourses;
+    if (key === 'maxCourses' && st.maxCourses < st.minCourses) st.minCourses = st.maxCourses;
+    return { ...p, settings: st };
+  });
   const possibleSummers = summerTerms(cat, plan);
   const s = plan.settings;
 
@@ -203,9 +229,9 @@ export function Board({ cat, plan, update, onSelect, overlay, onClearOverlay }: 
         <details className="limits">
           <summary>Limits: {s.minCourses}–{s.maxCourses} courses · {s.maxCH} ch a term</summary>
           <div className="limits-body">
-            <label>Courses per term <input type="number" min={1} max={8} value={s.minCourses} onChange={e => update(p => ({ ...p, settings: { ...p.settings, minCourses: +e.target.value } }))} aria-label="Fewest courses per term" />
-              to <input type="number" min={1} max={8} value={s.maxCourses} onChange={e => update(p => ({ ...p, settings: { ...p.settings, maxCourses: +e.target.value } }))} aria-label="Most courses per term" /></label>
-            <label>Most credit hours <input type="number" min={3} max={30} value={s.maxCH} onChange={e => update(p => ({ ...p, settings: { ...p.settings, maxCH: +e.target.value } }))} /></label>
+            <label>Courses per term <NumField value={s.minCourses} min={1} max={8} onCommit={v => setLimit('minCourses', v)} label="Fewest courses per term" />
+              to <NumField value={s.maxCourses} min={1} max={8} onCommit={v => setLimit('maxCourses', v)} label="Most courses per term" /></label>
+            <label>Most credit hours <NumField value={s.maxCH} min={3} max={30} onCommit={v => setLimit('maxCH', v)} label="Most credit hours per term" /></label>
           </div>
         </details>
       </div>
